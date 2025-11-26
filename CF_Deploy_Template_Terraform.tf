@@ -135,6 +135,10 @@ resource "google_storage_bucket" "source_bucket" {
   location                  = "EUROPE-WEST2"
   uniform_bucket_level_access = true
   storage_class             = "STANDARD"
+  public_access_prevention    = "enforced" # Golden Rule 2
+  versioning {
+    enabled = true # Data Protection Best Practice
+  }
 }
 
 # --- 4. Upload Source Code Zip ---
